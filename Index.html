@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bartovius AI Solutions — AI Automatisering</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F7F6F3;
+  --surface: #FFFFFF;
+  --border: #E4E1DA;
+  --text: #18171A;
+  --muted: #74716C;
+  --accent: #0D6EFD;
+  --accent-dim: #E8F0FE;
+  --tag: #EEECE8;
+  --sans: 'Sora', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --max: 1140px;
+  --r: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 62px;
+  background: rgba(247,246,243,0.9);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+}
+.nav-inner {
+  max-width: var(--max); margin: 0 auto; width: 100%;
+  padding: 0 36px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.logo-mark {
+  width: 30px; height: 30px;
+  background: var(--text);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-mark svg { width: 16px; height: 16px; fill: none; stroke: white; stroke-width: 2; }
+.logo-text {
+  font-size: 14px; font-weight: 500;
+  color: var(--text); letter-spacing: -0.01em;
+}
+.logo-text span { color: var(--accent); }
+.nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+.nav-links a {
+  font-size: 13px; font-weight: 300;
+  color: var(--muted); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  background: var(--text); color: white !important;
+  padding: 8px 20px; border-radius: var(--r);
+  font-size: 13px; font-weight: 400;
+  transition: opacity 0.2s !important;
+}
+.nav-cta:hover { opacity: 0.7; }
+
+/* ─── UTIL ─── */
+.container { max-width: var(--max); margin: 0 auto; }
+section { padding: 100px 36px; }
+.label {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+.label::before { content:''; display:block; width:18px; height:1px; background:var(--muted); }
+h2 {
+  font-size: clamp(30px, 4.5vw, 50px); font-weight: 300;
+  letter-spacing: -0.025em; line-height: 1.1;
+  margin-bottom: 18px;
+}
+h2 em { font-style: italic; color: var(--accent); }
+.desc {
+  font-size: 16px; font-weight: 300; color: var(--muted);
+  max-width: 520px; line-height: 1.8; margin-bottom: 52px;
+}
+
+/* ─── HERO ─── */
+#hero {
+  padding-top: 152px; padding-bottom: 100px;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden; position: relative;
+}
+.hero-bg {
+  position: absolute; top: 0; right: -100px; bottom: 0; width: 55%;
+  background: linear-gradient(135deg, var(--accent-dim) 0%, transparent 60%);
+  border-radius: 0 0 0 120px;
+  pointer-events: none; opacity: 0.5;
+}
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.hero-left { position: relative; z-index: 1; }
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent-dim);
+  border: 1px solid #c7d9fd;
+  color: var(--accent); border-radius: 40px;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.08em; padding: 5px 14px;
+  margin-bottom: 28px; text-transform: uppercase;
+}
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+h1 {
+  font-size: clamp(36px, 5.5vw, 64px); font-weight: 300;
+  line-height: 1.07; letter-spacing: -0.03em;
+  margin-bottom: 24px;
+}
+h1 strong { font-weight: 500; }
+h1 em { font-style: italic; color: var(--accent); font-weight: 300; }
+.hero-sub {
+  font-size: 16px; font-weight: 300; color: var(--muted);
+  max-width: 440px; line-height: 1.75; margin-bottom: 40px;
+}
+.hero-btns { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.btn-prim {
+  background: var(--text); color: white;
+  padding: 14px 30px; border-radius: var(--r);
+  font-size: 14px; font-weight: 400; text-decoration: none;
+  transition: opacity 0.2s;
+}
+.btn-prim:hover { opacity: 0.72; }
+.btn-sec {
+  color: var(--text); font-size: 14px; font-weight: 300;
+  text-decoration: none;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px; transition: border-color 0.2s;
+}
+.btn-sec:hover { border-color: var(--text); }
+
+/* Hero visual */
+.hero-visual {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.08);
+}
+.hv-bar {
+  background: #F0EEE9; border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.hv-dot { width: 10px; height: 10px; border-radius: 50%; }
+.hv-body { padding: 24px; font-family: var(--mono); font-size: 12px; line-height: 1.9; color: var(--muted); }
+.hv-step { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+.hv-num { color: var(--border); min-width: 18px; }
+.hv-kw { color: var(--accent); }
+.hv-str { color: #3D8B5C; }
+.hv-comment { color: #C1BDB5; font-style: italic; }
+.hv-arrow { color: var(--border); font-size: 10px; margin: 4px 0 4px 30px; }
+
+/* Hero stats */
+.hero-stats { display: flex; gap: 40px; margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--border); }
+.stat-n { font-family: var(--mono); font-size: 28px; font-weight: 300; letter-spacing: -0.03em; color: var(--text); }
+.stat-l { font-size: 12px; color: var(--muted); font-weight: 300; margin-top: 2px; }
+
+/* ─── SERVICES ─── */
+#services { border-bottom: 1px solid var(--border); }
+.sv-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: var(--r); overflow: hidden;
+}
+.sv-card {
+  background: var(--surface); padding: 40px 32px;
+  transition: background 0.2s;
+}
+.sv-card:hover { background: #F5F3EF; }
+.sv-num {
+  font-family: var(--mono); font-size: 11px; color: var(--border);
+  letter-spacing: 0.1em; margin-bottom: 24px; display: block;
+}
+.sv-card h3 { font-size: 17px; font-weight: 400; margin-bottom: 12px; letter-spacing: -0.01em; }
+.sv-card p { font-size: 13.5px; color: var(--muted); line-height: 1.75; font-weight: 300; }
+.sv-tag {
+  display: inline-block; margin-top: 20px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; background: var(--tag); color: var(--muted);
+  padding: 4px 10px; border-radius: 3px;
+}
+
+/* ─── WERK ─── */
+#werk { background: var(--surface); border-bottom: 1px solid var(--border); }
+.werk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.werk-card {
+  border: 1px solid var(--border); border-radius: 10px;
+  overflow: hidden; background: var(--bg);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.werk-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.08); transform: translateY(-3px); }
+.werk-img {
+  width: 100%; height: 220px; object-fit: cover;
+  display: block; background: var(--tag);
+  border-bottom: 1px solid var(--border);
+}
+.werk-img-placeholder {
+  height: 220px; background: linear-gradient(135deg, #E8F0FE 0%, #EEF1F8 100%);
+  border-bottom: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+}
+.werk-img-placeholder svg { width: 40px; height: 40px; opacity: 0.3; }
+.werk-img-placeholder span { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+.werk-body { padding: 28px; }
+.werk-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.werk-badge {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; background: var(--tag); color: var(--muted);
+  padding: 4px 10px; border-radius: 3px;
+}
+.werk-card h3 { font-size: 17px; font-weight: 400; margin-bottom: 10px; letter-spacing: -0.01em; }
+.werk-card p { font-size: 13px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+/* Workflow diagram */
+.flow-diagram {
+  background: #1E1E2E; border-radius: 10px; padding: 28px;
+  font-family: var(--mono); font-size: 12px;
+}
+.flow-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.flow-node {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px; padding: 8px 14px;
+  color: #CDD6F4; font-size: 11px; white-space: nowrap;
+}
+.flow-node.trigger { border-color: #89B4FA; color: #89B4FA; }
+.flow-node.action { border-color: #A6E3A1; color: #A6E3A1; }
+.flow-node.ai { border-color: #CBA6F7; color: #CBA6F7; }
+.flow-node.out { border-color: #F38BA8; color: #F38BA8; }
+.flow-arr { color: rgba(255,255,255,0.2); font-size: 16px; }
+.flow-label { color: rgba(255,255,255,0.25); font-size: 10px; letter-spacing: 0.08em; margin-bottom: 8px; }
+
+/* ─── DOCS ─── */
+#docs { border-bottom: 1px solid var(--border); }
+.docs-wrap { display: grid; grid-template-columns: 220px 1fr; gap: 64px; }
+.docs-sidebar { position: sticky; top: 80px; align-self: start; }
+.docs-sidebar-title { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+.docs-sidebar ul { list-style: none; }
+.docs-sidebar li {
+  padding: 9px 16px;
+  border-left: 1px solid var(--border);
+  font-size: 13px; color: var(--muted);
+  cursor: pointer; transition: all 0.15s; font-weight: 300;
+}
+.docs-sidebar li:hover, .docs-sidebar li.active { border-left-color: var(--accent); color: var(--text); }
+.doc-block { border-bottom: 1px solid var(--border); padding-bottom: 52px; margin-bottom: 52px; }
+.doc-block:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+.doc-chip {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--accent-dim); color: var(--accent);
+  padding: 4px 10px; border-radius: 3px; display: inline-block; margin-bottom: 14px;
+}
+.doc-block h3 { font-size: 21px; font-weight: 400; margin-bottom: 14px; letter-spacing: -0.01em; }
+.doc-block p { font-size: 14px; color: var(--muted); line-height: 1.8; font-weight: 300; margin-bottom: 22px; }
+.code-block {
+  background: #1E1E2E; color: #CDD6F4;
+  border-radius: var(--r); padding: 22px 24px;
+  font-family: var(--mono); font-size: 12px; line-height: 1.75;
+  overflow-x: auto; margin-bottom: 0;
+}
+.ck { color: #89B4FA; }
+.cs { color: #A6E3A1; }
+.cc { color: #6C7086; font-style: italic; }
+.cn { color: #FAB387; }
+
+/* ─── BLOG ─── */
+#blog { background: var(--surface); border-bottom: 1px solid var(--border); }
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.blog-card {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;
+}
+.blog-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.07); }
+.blog-img {
+  height: 160px; background: linear-gradient(135deg, var(--accent-dim), #F0EDE8);
+  display: flex; align-items: center; justify-content: center;
+  border-bottom: 1px solid var(--border);
+}
+.blog-img svg { width: 32px; height: 32px; opacity: 0.25; }
+.blog-body { padding: 26px; }
+.blog-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+.blog-tag { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; background: var(--tag); color: var(--muted); padding: 3px 9px; border-radius: 3px; }
+.blog-date { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.blog-card h3 { font-size: 15px; font-weight: 400; margin-bottom: 10px; letter-spacing: -0.01em; line-height: 1.45; }
+.blog-card p { font-size: 13px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+/* ─── CONTACT ─── */
+#contact { border-bottom: 1px solid var(--border); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.contact-left h2 { margin-bottom: 16px; }
+.contact-left .desc { margin-bottom: 36px; }
+.contact-details { display: flex; flex-direction: column; gap: 16px; }
+.c-row { display: flex; align-items: flex-start; gap: 16px; }
+.c-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); min-width: 76px; padding-top: 2px; }
+.c-val { font-size: 14px; font-weight: 300; color: var(--text); }
+.c-val a { color: var(--accent); text-decoration: none; }
+.c-val a:hover { text-decoration: underline; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.form-g { margin-bottom: 16px; }
+.form-g label {
+  display: block; font-family: var(--mono); font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px;
+}
+.form-g input, .form-g textarea, .form-g select {
+  width: 100%; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 12px 16px;
+  font-family: var(--sans); font-size: 14px; font-weight: 300;
+  color: var(--text); outline: none; transition: border-color 0.2s;
+  appearance: none;
+}
+.form-g input:focus, .form-g textarea:focus, .form-g select:focus { border-color: var(--accent); }
+.form-g textarea { resize: vertical; min-height: 110px; }
+.form-submit {
+  width: 100%; background: var(--text); color: white;
+  border: none; border-radius: var(--r);
+  padding: 14px; font-family: var(--sans); font-size: 14px; font-weight: 400;
+  cursor: pointer; transition: opacity 0.2s; letter-spacing: 0.01em;
+}
+.form-submit:hover { opacity: 0.72; }
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 40px 36px;
+}
+.footer-inner {
+  max-width: var(--max); margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-l { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
+.footer-links { display: flex; gap: 28px; list-style: none; }
+.footer-links a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+.footer-links a:hover { color: var(--text); }
+
+/* ─── FADE ─── */
+.fade { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.fade.in { opacity: 1; transform: none; }
+.fade:nth-child(2) { transition-delay: 0.1s; }
+.fade:nth-child(3) { transition-delay: 0.2s; }
+.fade:nth-child(4) { transition-delay: 0.3s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .hero-grid, .contact-grid, .docs-wrap { grid-template-columns: 1fr; }
+  .sv-grid { grid-template-columns: 1fr 1fr; }
+  .werk-grid, .blog-grid { grid-template-columns: 1fr; }
+  .docs-sidebar, .hero-bg { display: none; }
+  .nav-links { display: none; }
+  .hero-stats { flex-wrap: wrap; gap: 24px; }
+}
+@media (max-width: 600px) {
+  .sv-grid { grid-template-columns: 1fr; }
+  section { padding: 72px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 16 16"><path d="M2 8h12M8 2l6 6-6 6"/></svg>
+      </div>
+      <span class="logo-text">Bartovius <span>AI</span> Solutions</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Diensten</a></li>
+      <li><a href="#werk">Voorbeelden</a></li>
+      <li><a href="#docs">Documentatie</a></li>
+      <li><a href="#blog">Artikelen</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left fade">
+        <div class="badge"><span class="badge-dot"></span>AI Automatisering — Nederland</div>
+        <h1>Slimme systemen die <em>voor jou</em> het werk doen.</h1>
+        <p class="hero-sub">Wij bouwen op maat gemaakte AI-automatiseringen die tijd besparen, fouten elimineren en jouw bedrijf laten groeien — zonder extra personeel.</p>
+        <div class="hero-btns">
+          <a href="#services" class="btn-prim">Bekijk diensten</a>
+          <a href="#contact" class="btn-sec">Gratis gesprek inplannen →</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-n">40+</div><div class="stat-l">Automatiseringen gebouwd</div></div>
+          <div><div class="stat-n">12×</div><div class="stat-l">Gemiddelde tijdsbesparing</div></div>
+          <div><div class="stat-n">100%</div><div class="stat-l">Maatwerk oplossingen</div></div>
+        </div>
+      </div>
+      <div class="hero-visual fade">
+        <div class="hv-bar">
+          <div class="hv-dot" style="background:#FF5F57"></div>
+          <div class="hv-dot" style="background:#FFBD2E"></div>
+          <div class="hv-dot" style="background:#28CA42"></div>
+          <span style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:8px">factuur_verwerker.pipeline</span>
+        </div>
+        <div class="hv-body">
+          <div class="hv-step"><span class="hv-num">01</span><span class="hv-comment"># Automatisch facturen verwerken</span></div>
+          <div class="hv-step"><span class="hv-num">02</span></div>
+          <div class="hv-step"><span class="hv-num">03</span><span class="hv-kw">trigger</span><span>: </span><span style="color:#3D8B5C">email_ontvangen</span></div>
+          <div class="hv-step"><span class="hv-num">04</span><span class="hv-kw">model</span><span>: </span><span style="color:#3D8B5C">claude-sonnet-4</span></div>
+          <div class="hv-step"><span class="hv-num">05</span><span class="hv-kw">stappen</span><span>:</span></div>
+          <div class="hv-step"><span class="hv-num">06</span>&nbsp;&nbsp;<span>→ gegevens_extraheren</span></div>
+          <div class="hv-step"><span class="hv-num">07</span>&nbsp;&nbsp;<span>→ valideren</span></div>
+          <div class="hv-step"><span class="hv-num">08</span>&nbsp;&nbsp;<span>→ crm_bijwerken</span></div>
+          <div class="hv-step"><span class="hv-num">09</span>&nbsp;&nbsp;<span>→ team_notificeren</span></div>
+          <div class="hv-step"><span class="hv-num">10</span><span class="hv-kw">bij_fout</span><span>: </span><span style="color:#3D8B5C">alert + log</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="label">Wat wij doen</div>
+    <h2>Complete automatisering, <em>van A tot Z.</em></h2>
+    <p class="desc">Van workflow-analyse tot live deployment — wij nemen het volledige traject uit handen zodat jij je kunt richten op groei.</p>
+    <div class="sv-grid">
+      <div class="sv-card fade">
+        <span class="sv-num">— 01</span>
+        <h3>Workflow Automatisering</h3>
+        <p>Repetitieve handmatige taken worden geautomatiseerde processen. Wij analyseren jouw huidige werkwijze en bouwen betrouwbare pipelines die continu doordraaien.</p>
+        <span class="sv-tag">n8n · Make · Zapier</span>
+      </div>
+      <div class="sv-card fade">
+        <span class="sv-num">— 02</span>
+        <h3>Systeemintegraties</h3>
+        <p>Verbind al jouw tools, API's en databases in één soepel werkend ecosysteem. Geen handmatig kopiëren meer — data stroomt automatisch van A naar B.</p>
+        <span class="sv-tag">REST · Webhooks · API</span>
+      </div>
+      <div class="sv-card fade">
+        <span class="sv-num">— 03</span>
+        <h3>AI-Agents & LLM's</h3>
+        <p>Zet taalmodellen in voor klantenservice, interne processen, e-mailverwerking en meer. Agents die echt begrijpen wat er bedoeld wordt.</p>
+        <span class="sv-tag">Claude · GPT · Gemini</span>
+      </div>
+      <div class="sv-card fade">
+        <span class="sv-num">— 04</span>
+        <h3>Data Pipelines</h3>
+        <p>Gestructureerde data-verwerking van bron tot output. Altijd schone, actuele informatie als input voor jouw AI-systemen.</p>
+        <span class="sv-tag">ETL · Transformatie</span>
+      </div>
+      <div class="sv-card fade">
+        <span class="sv-num">— 05</span>
+        <h3>Monitoring & Alerting</h3>
+        <p>Elk systeem dat wij bouwen bevat logging, dashboards en realtime meldingen. Jij weet altijd precies wat er draait — en wat er eventueel mis gaat.</p>
+        <span class="sv-tag">Uptime · Logging</span>
+      </div>
+      <div class="sv-card fade">
+        <span class="sv-num">— 06</span>
+        <h3>AI Strategie Advies</h3>
+        <p>Nog niet zeker waar te beginnen? Wij analyseren jouw processen en identificeren de beste automatiseringskansen voor de hoogste ROI.</p>
+        <span class="sv-tag">Audit · Roadmap</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOORBEELDWERK -->
+<section id="werk">
+  <div class="container">
+    <div class="label">Voorbeelden uit de praktijk</div>
+    <h2>Automatiseringen die <em>echt werken.</em></h2>
+    <p class="desc">Hieronder staan referentievoorbeelden van het soort AI-automatiseringen dat wij bouwen — gebaseerd op bestaande tools en workflows.</p>
+    <div class="werk-grid">
+
+      <!-- Card 1: n8n workflow -->
+      <div class="werk-card fade">
+        <div class="flow-diagram" style="margin:0;border-radius:0">
+          <div class="flow-label">// n8n · E-mail → CRM Pipeline</div>
+          <div class="flow-row">
+            <div class="flow-node trigger">📧 E-mail ontvangen</div>
+            <div class="flow-arr">→</div>
+            <div class="flow-node ai">🤖 AI extractie</div>
+          </div>
+          <div class="flow-row" style="margin-left:20px">
+            <div class="flow-arr">↓</div>
+          </div>
+          <div class="flow-row">
+            <div class="flow-node action">✅ Data valideren</div>
+            <div class="flow-arr">→</div>
+            <div class="flow-node action">📊 CRM bijwerken</div>
+          </div>
+          <div class="flow-row" style="margin-left:20px">
+            <div class="flow-arr">↓</div>
+          </div>
+          <div class="flow-row">
+            <div class="flow-node out">🔔 Slack melding</div>
+            <div class="flow-arr">→</div>
+            <div class="flow-node out">📄 Factuur aanmaken</div>
+          </div>
+        </div>
+        <div class="werk-body">
+          <div class="werk-badges">
+            <span class="werk-badge">n8n</span>
+            <span class="werk-badge">Claude AI</span>
+            <span class="werk-badge">CRM</span>
+          </div>
+          <h3>Automatische factuurverwerking via e-mail</h3>
+          <p>Inkomende facturen worden automatisch gelezen, geëxtraheerd, gevalideerd en verwerkt in het CRM — zonder menselijke tussenkomst.</p>
+        </div>
+      </div>
+
+      <!-- Card 2: Make.com scenario -->
+      <div class="werk-card fade">
+        <div class="flow-diagram" style="margin:0;border-radius:0">
+          <div class="flow-label">// Make.com · Lead Nurturing Scenario</div>
+          <div class="flow-row">
+            <div class="flow-node trigger">🌐 Formulier ingevuld</div>
+            <div class="flow-arr">→</div>
+            <div class="flow-node ai">✍️ AI e-mail schrijft</div>
+          </div>
+          <div class="flow-row" style="margin-left:20px"><div class="flow-arr">↓</div></div>
+          <div class="flow-row">
+            <div class="flow-node action">📬 Welkomstmail verstuurd</div>
+            <div class="flow-arr">→</div>
+            <div class="flow-node action">📅 Follow-up gepland</div>
+          </div>
+          <div class="flow-row" style="margin-left:20px"><div class="flow-arr">↓</div></div>
+          <div class="flow-row">
+            <div class="flow-node out">💾 Google Sheets</div>
+            <div class="flow-arr">→</div>
+            <div class="flow-node out">📊 Rapport gegenereerd</div>
+          </div>
+        </div>
+        <div class="werk-body">
+          <div class="werk-badges">
+            <span class="werk-badge">Make.com</span>
+            <span class="werk-badge">GPT-4</span>
+            <span class="werk-badge">Gmail</span>
+          </div>
+          <h3>Automatische lead opvolging & e-mailcampagnes</h3>
+          <p>Zodra een lead een formulier invult, stuurt het systeem een gepersonaliseerde AI-gegenereerde e-mail en plant automatisch opvolgstappen in.</p>
+        </div>
+      </div>
+
+      <!-- Card 3: Klantenservice chatbot -->
+      <div class="werk-card fade">
+        <div class="flow-diagram" style="margin:0;border-radius:0">
+          <div class="flow-label">// AI Agent · Klantenservice Bot</div>
+          <div class="flow-row">
+            <div class="flow-node trigger">💬 Klant stelt vraag</div>
+            <div class="flow-arr">→</div>
+            <div class="flow-node ai">🧠 RAG kennisbank</div>
+          </div>
+          <div class="flow-row" style="margin-left:20px"><div class="flow-arr">↓</div></div>
+          <div class="flow-row">
+            <div class="flow-node ai">🤖 Claude beantwoordt</div>
+            <div class="flow-arr">→</div>
+            <div class="flow-node action">📝 Ticket aangemaakt</div>
+          </div>
+          <div class="flow-row" style="margin-left:20px"><div class="flow-arr">↓</div></div>
+          <div class="flow-row">
+            <div class="flow-node out">👤 Escalatie indien nodig</div>
+          </div>
+        </div>
+        <div class="werk-body">
+          <div class="werk-badges">
+            <span class="werk-badge">Claude AI</span>
+            <span class="werk-badge">RAG</span>
+            <span class="werk-badge">Zendesk</span>
+          </div>
+          <h3>AI klantenservice agent met kennisbank</h3>
+          <p>Een intelligente chatbot die vragen beantwoordt op basis van jouw eigen documentatie, en complexe cases automatisch doorstuurt naar een medewerker.</p>
+        </div>
+      </div>
+
+      <!-- Card 4: Social media -->
+      <div class="werk-card fade">
+        <div class="flow-diagram" style="margin:0;border-radius:0">
+          <div class="flow-label">// n8n · Content Automatisering</div>
+          <div class="flow-row">
+            <div class="flow-node trigger">📰 RSS nieuwsfeed</div>
+            <div class="flow-arr">→</div>
+            <div class="flow-node ai">✨ AI herschrijft</div>
+          </div>
+          <div class="flow-row" style="margin-left:20px"><div class="flow-arr">↓</div></div>
+          <div class="flow-row">
+            <div class="flow-node action">🖼️ Afbeelding genereren</div>
+            <div class="flow-arr">→</div>
+            <div class="flow-node action">📋 Review wachtrij</div>
+          </div>
+          <div class="flow-row" style="margin-left:20px"><div class="flow-arr">↓</div></div>
+          <div class="flow-row">
+            <div class="flow-node out">LinkedIn</div>
+            <div class="flow-arr">→</div>
+            <div class="flow-node out">Instagram</div>
+          </div>
+        </div>
+        <div class="werk-body">
+          <div class="werk-badges">
+            <span class="werk-badge">n8n</span>
+            <span class="werk-badge">DALL-E</span>
+            <span class="werk-badge">Social Media</span>
+          </div>
+          <h3>Automatische social media content pipeline</h3>
+          <p>Van nieuws naar LinkedIn-post in minuten. Het systeem pakt relevante artikelen, herschrijft ze in jouw tone of voice en publiceert automatisch.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DOCS -->
+<section id="docs">
+  <div class="container">
+    <div class="label">Documentatie</div>
+    <h2>Hoe onze systemen <em>werken.</em></h2>
+    <p class="desc">Technische documentatie over onze aanpak, architectuur en integratiemethoden.</p>
+    <div class="docs-wrap">
+      <div class="docs-sidebar">
+        <div class="docs-sidebar-title">Inhoud</div>
+        <ul>
+          <li class="active">Aan de slag</li>
+          <li>Pipeline architectuur</li>
+          <li>AI Agents</li>
+          <li>Integraties</li>
+          <li>Foutafhandeling</li>
+        </ul>
+      </div>
+      <div>
+        <div class="doc-block fade">
+          <span class="doc-chip">Overzicht</span>
+          <h3>Aan de slag</h3>
+          <p>Elk project start met een intake waarbij we jouw huidige werkprocessen in kaart brengen. Daarna ontwerpen we een pipeline die exact aansluit op jouw situatie — niet een standaard template.</p>
+          <div class="code-block">
+<span class="cc"># Voorbeeld: pipeline activeren via webhook</span>
+POST https://api.bartovius.io/v1/trigger
+Authorization: Bearer JOUW_API_KEY
+
+{
+  <span class="ck">"pipeline"</span>: <span class="cs">"factuur_verwerker"</span>,
+  <span class="ck">"payload"</span>: { <span class="ck">"email_id"</span>: <span class="cs">"msg_abc123"</span> }
+}
+          </div>
+        </div>
+        <div class="doc-block fade">
+          <span class="doc-chip">Architectuur</span>
+          <h3>Pipeline opbouw</h3>
+          <p>Elke pipeline bestaat uit losstaande, testbare stappen. Iedere stap ontvangt input, voert een actie of transformatie uit en geeft het resultaat door. Stappen zijn onafhankelijk herhaalbaar bij fouten.</p>
+          <div class="code-block">
+stap:
+  id: <span class="cs">gegevens_extraheren</span>
+  type: <span class="ck">llm_extractie</span>
+  model: <span class="cs">claude-sonnet-4</span>
+  output_schema:
+    - leverancier_naam: <span class="cn">string</span>
+    - bedrag: <span class="cn">float</span>
+    - vervaldatum: <span class="cn">date</span>
+  opnieuw_proberen: <span class="cn">3</span>
+          </div>
+        </div>
+        <div class="doc-block fade">
+          <span class="doc-chip">Agents</span>
+          <h3>AI Agent patronen</h3>
+          <p>Wij gebruiken Claude en andere LLM's als redeneerlaag voor complexe, contextafhankelijke beslissingen. Agents krijgen specifieke tools, een duidelijke systeemprompt en gestructureerde outputs voor voorspelbaar gedrag.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="container">
+    <div class="label">Artikelen</div>
+    <h2>Inzichten over AI <em>& automatisering.</em></h2>
+    <p class="desc">Praktische artikelen over het bouwen van betrouwbare AI-systemen, integraties en lessen uit de praktijk.</p>
+    <div class="blog-grid">
+      <div class="blog-card fade">
+        <div class="blog-img">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="6" width="24" height="20" rx="2"/><path d="M10 12h12M10 16h8M10 20h6"/></svg>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Architectuur</span><span class="blog-date">Apr 2026</span></div>
+          <h3>Waarom de meeste AI-automatiseringen falen in productie</h3>
+          <p>Een werkende demo bouwen is eenvoudig. Een systeem dat betrouwbaar draait op zondagnacht is een ander vak.</p>
+        </div>
+      </div>
+      <div class="blog-card fade">
+        <div class="blog-img">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="10"/><path d="M16 10v6l4 2"/></svg>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">LLMs</span><span class="blog-date">Mrt 2026</span></div>
+          <h3>Gestructureerde outputs en waarom schema-ontwerp cruciaal is</h3>
+          <p>Wanneer taalmodellen jouw automatisering aandrijven, is de vorm van de output net zo belangrijk als het model zelf.</p>
+        </div>
+      </div>
+      <div class="blog-card fade">
+        <div class="blog-img">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 16h20M16 6v20"/><circle cx="16" cy="16" r="4"/></svg>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">Praktijk</span><span class="blog-date">Feb 2026</span></div>
+          <h3>Het pleidooi voor saaie, observeerbare automatiseringspipelines</h3>
+          <p>Slimme code is een risico in productiesystemen. Zo denken wij over eenvoud en debugbaarheid.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left fade">
+        <div class="label">Contact</div>
+        <h2>Laten we praten over <em>jouw processen.</em></h2>
+        <p class="desc">Of je nu een concreet project hebt of gewoon wilt ontdekken wat er mogelijk is — we voeren graag een eerlijk gesprek over wat bij jou past.</p>
+        <div class="contact-details">
+          <div class="c-row">
+            <span class="c-label">E-mail</span>
+            <span class="c-val"><a href="mailto:bartoviusaisolutions@gmail.com">bartoviusaisolutions@gmail.com</a></span>
+          </div>
+          <div class="c-row">
+            <span class="c-label">Telefoon</span>
+            <span class="c-val"><a href="tel:+31616142098">+31 6 16 14 20 98</a></span>
+          </div>
+          <div class="c-row">
+            <span class="c-label">Locatie</span>
+            <span class="c-val">Siebengwald, 5853 AV<br>Nederland</span>
+          </div>
+          <div class="c-row">
+            <span class="c-label">Reactie</span>
+            <span class="c-val">Binnen 1 werkdag</span>
+          </div>
+        </div>
+      </div>
+      <div class="fade">
+        <div class="form-row">
+          <div class="form-g"><label>Naam</label><input type="text" placeholder="Jouw naam"/></div>
+          <div class="form-g"><label>Bedrijf</label><input type="text" placeholder="Bedrijfsnaam (optioneel)"/></div>
+        </div>
+        <div class="form-g"><label>E-mail</label><input type="email" placeholder="jij@bedrijf.nl"/></div>
+        <div class="form-g">
+          <label>Welk proces wil je automatiseren?</label>
+          <select>
+            <option value="">Kies een categorie...</option>
+            <option>Factuurverwerking</option>
+            <option>E-mail & communicatie</option>
+            <option>Lead opvolging & sales</option>
+            <option>Klantenservice (AI agent)</option>
+            <option>Data & rapportages</option>
+            <option>Social media content</option>
+            <option>Anders / nog niet zeker</option>
+          </select>
+        </div>
+        <div class="form-g"><label>Toelichting</label><textarea placeholder="Beschrijf je huidige proces of uitdaging..."></textarea></div>
+        <button class="form-submit">Bericht versturen</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-l">© 2026 Bartovius AI Solutions · Siebengwald, Nederland</span>
+    <ul class="footer-links">
+      <li><a href="#services">Diensten</a></li>
+      <li><a href="#docs">Docs</a></li>
+      <li><a href="#blog">Artikelen</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // Scroll fade
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+  // Docs sidebar active
+  document.querySelectorAll('.docs-sidebar li').forEach(li => {
+    li.addEventListener('click', () => {
+      document.querySelectorAll('.docs-sidebar li').forEach(l => l.classList.remove('active'));
+      li.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
